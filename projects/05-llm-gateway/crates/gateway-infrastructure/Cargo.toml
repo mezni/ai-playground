@@ -1,0 +1,6 @@
+[package]
+name = "gateway-infrastructure"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

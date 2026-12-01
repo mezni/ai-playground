@@ -1,0 +1,9 @@
+[package]
+name = "gateway-application"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gateway-domain = { path = "../gateway-domain" }
+uuid.workspace = true
+serde.workspace = true

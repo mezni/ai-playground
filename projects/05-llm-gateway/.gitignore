@@ -1,0 +1,24 @@
+# Compiled build artifacts
+/target/
+
+# Environment and local secret files
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# Rust build and coverage artifacts
+**/*.rs.bk
+*.pdb
+*.profraw
+coverage/
+
+# Runtime logs
+*.log

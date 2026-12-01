@@ -1,0 +1,10 @@
+[package]
+name = "gateway-domain"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+serde.workspace = true
