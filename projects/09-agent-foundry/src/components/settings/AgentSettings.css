@@ -1,0 +1,14 @@
+/* Agent Settings Styles */
+/* WCAG 2.1 AA color contrast compliance */
+
+/* Checkbox label */
+.checkbox-label {
+  user-select: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+  }
+}

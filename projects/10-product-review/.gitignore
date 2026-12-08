@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyx
+so
+.pyc
+.pyd
+venv/
+.env
+env/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# uv.lock
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+
+# Distribution / packaging
+.dist/
+build/
+egg/
+eggs/
+*.egg-info/
+*.egg
+
+# PyTorch / TensorFlow / ML
+models/
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Data
+data/raw/
+data/processed/
+
+# Notebooks
+notebooks/*.ipynb

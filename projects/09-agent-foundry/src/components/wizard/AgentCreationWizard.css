@@ -1,0 +1,49 @@
+/* Agent Creation Wizard Styles */
+/* WCAG 2.1 AA color contrast compliance */
+
+/* Focus styles for form inputs */
+select,
+textarea,
+input[type="text"],
+input[type="range"] {
+  &:focus {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+  }
+}
+
+/* Radio button label */
+label.cursor-pointer {
+  user-select: none;
+}
+
+/* Range input */
+.appearance-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.appearance-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #3B82F6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.appearance-slider::-moz-slider-thumb {
+  width: 16px;
+  height: 16px;
+  background: #3B82F6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+  }
+}
