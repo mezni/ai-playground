@@ -44,58 +44,86 @@ Définir l’architecture applicative d’une plateforme d’IA agentique permet
 ## 4. Vue d’ensemble applicative
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, Segoe UI, Arial, sans-serif",
+    "fontSize": "14px",
+    "primaryTextColor": "#1F2937",
+    "lineColor": "#64748B",
+    "tertiaryColor": "#F8FAFC"
+  }
+}}%%
 flowchart TB
-    subgraph U[Canaux utilisateurs]
-        TW[Portail Web SPA]
-        TM[App Microsoft Teams]
-        TI[Extension IDE / Plugin DevOps]
+    classDef channel fill:#E0F2FE,stroke:#0284C7,stroke-width:1.5px,color:#0F172A;
+    classDef api fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A;
+    classDef core fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px,color:#0F172A;
+    classDef agent fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px,color:#0F172A;
+    classDef tool fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px,color:#0F172A;
+    classDef data fill:#FCE7F3,stroke:#DB2777,stroke-width:1.5px,color:#0F172A;
+    classDef source fill:#F1F5F9,stroke:#475569,stroke-width:1.5px,color:#0F172A;
+
+    subgraph U["Canaux utilisateurs"]
+        direction LR
+        TW["Portail Web<br/>SPA"]
+        TM["Microsoft Teams<br/>App"]
+        TI["Extension IDE<br/>Plugin DevOps"]
     end
 
-    subgraph P[Couche présentation & API]
-        APIGW[API Gateway / API Management]
-        BFF[Backend for Frontend / API Applicative]
-        AUTH[AuthN/AuthZ Entra ID]
+    subgraph P["Accès & API"]
+        direction LR
+        APIGW["API Gateway<br/>Azure API Management"]
+        AUTH["SSO / RBAC<br/>Microsoft Entra ID"]
+        BFF["API applicative<br/>BFF / Backend"]
     end
 
-    subgraph O[Couche orchestration IA]
-        ORCH[Orchestrateur d'agents]
-        ROUTER[Routeur d'intention / politique]
-        PROMPT[Gestion des prompts & politiques]
-        MEM[Service mémoire/session]
-        GUARD[Garde-fous & validation humaine]
+    subgraph O["Orchestration IA"]
+        direction TB
+        ORCH["Orchestrateur d'agents"]
+        ROUTER["Routeur d'intention<br/>& politiques"]
+        subgraph O2["Services de contrôle"]
+            direction LR
+            PROMPT["Prompts<br/>& politiques"]
+            MEM["Mémoire<br/>de session"]
+            GUARD["Garde-fous<br/>& validation humaine"]
+        end
     end
 
-    subgraph A[Agents spécialisés]
-        ADEV[Agent Dev]
-        AQA[Agent QA/Test]
-        AOPS[Agent DevOps/Support]
-        ABI[Agent BI]
-        AKB[Agent Connaissance]
+    subgraph A["Agents spécialisés"]
+        direction LR
+        ADEV["Agent Dev<br/>Code & doc technique"]
+        AQA["Agent QA / Test<br/>Qualité & tests"]
+        AOPS["Agent DevOps<br/>Support & exploitation"]
+        ABI["Agent BI<br/>Data & KPI"]
+        AKB["Agent Connaissance<br/>Recherche interne"]
     end
 
-    subgraph T[Couche outils & connecteurs]
-        TDEV[Outils SDLC\nrepos, PR, tickets, pipelines]
-        TBI[Outils BI\nrequêtes, métadonnées, rapports]
-        TDOC[Outils documentation\nrecherche, indexation]
-        TRUN[Runner d'actions\njobs asynchrones]
+    subgraph T["Outils & connecteurs"]
+        direction LR
+        TDEV["Outils SDLC<br/>Repos · PR · Tickets · Pipelines"]
+        TBI["Outils BI<br/>Requêtes · Métadonnées · Rapports"]
+        TDOC["Outils documentation<br/>Recherche · Indexation"]
+        TRUN["Runner d'actions<br/>Jobs asynchrones"]
     end
 
-    subgraph D[Couche données applicatives]
-        RAG[Service RAG / Retrieval]
-        VDB[Index vectoriel / Azure AI Search]
-        META[Base métadonnées & config]
-        HIST[Base sessions & audit]
-        CACHE[Cache]
+    subgraph D["Données applicatives"]
+        direction LR
+        RAG["Service RAG<br/>Retrieval & grounding"]
+        VDB[("Azure AI Search<br/>Index vectoriel / hybride")]
+        META[("Base config<br/>& métadonnées")]
+        HIST[("Sessions, traces<br/>& audit")]
+        CACHE[("Cache<br/>Redis")]
     end
 
-    subgraph S[Systèmes sources Microsoft / internes]
-        ADO[Azure DevOps / GitHub]
-        SRC[Repos code & docs]
-        PBI[Power BI / Microsoft Fabric]
-        DWH[SQL/Synapse/Data Lake]
-        SP[SharePoint / Confluence / Wiki]
-        M365[Microsoft 365]
-        OBS[Azure Monitor / App Insights]
+    subgraph S["Systèmes sources Microsoft / internes"]
+        direction LR
+        ADO["Azure DevOps<br/>GitHub"]
+        SRC["Repos code<br/>& documentation"]
+        PBI["Power BI<br/>Microsoft Fabric"]
+        DWH["SQL / Synapse<br/>Data Lake"]
+        SP["SharePoint<br/>Wiki / Confluence"]
+        M365["Microsoft 365"]
+        OBS["Azure Monitor<br/>Application Insights"]
     end
 
     TW --> APIGW
@@ -103,37 +131,51 @@ flowchart TB
     TI --> APIGW
     APIGW --> AUTH --> BFF
     BFF --> ORCH
+
     ORCH --> ROUTER
     ORCH --> PROMPT
     ORCH --> MEM
     ORCH --> GUARD
+
     ROUTER --> ADEV
     ROUTER --> AQA
     ROUTER --> AOPS
     ROUTER --> ABI
     ROUTER --> AKB
+
     ADEV --> TDEV
     AQA --> TDEV
     AOPS --> TDEV
     ABI --> TBI
     AKB --> TDOC
+
     TDEV --> TRUN
     TBI --> TRUN
     TDOC --> RAG
     TDEV --> RAG
     TBI --> RAG
+
     RAG --> VDB
+    RAG --> CACHE
     BFF --> META
     BFF --> HIST
-    ORCH --> HIST
-    RAG --> CACHE
+    ORCH -. "journalisation / audit" .-> HIST
+
     TDEV --> ADO
     TDEV --> SRC
     TBI --> PBI
     TBI --> DWH
     TDOC --> SP
     TDOC --> M365
-    TRUN --> OBS
+    TRUN -. "télémétrie" .-> OBS
+
+    class TW,TM,TI channel;
+    class APIGW,AUTH,BFF api;
+    class ORCH,ROUTER,PROMPT,MEM,GUARD core;
+    class ADEV,AQA,AOPS,ABI,AKB agent;
+    class TDEV,TBI,TDOC,TRUN tool;
+    class RAG,VDB,META,HIST,CACHE data;
+    class ADO,SRC,PBI,DWH,SP,M365,OBS source;
 ```
 
 ## 5. Composants applicatifs
@@ -238,63 +280,95 @@ politiques:
 ### 7.1 Flux SDLC — assistance au développement
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Segoe UI, Arial","primaryColor":"#EEF2FF","primaryTextColor":"#1F2937","primaryBorderColor":"#6366F1","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#FFFFFF"}}}%%
 sequenceDiagram
     autonumber
     actor Dev as Développeur
-    participant UI as Teams/Portail
-    participant API as API Applicative
+    participant UI as Teams / Portail
+    participant API as API applicative
     participant OR as Orchestrateur
     participant AG as Agent Dev
-    participant RAG as RAG/AI Search
-    participant ADO as Azure DevOps/GitHub
+    participant RAG as RAG / Azure AI Search
+    participant ADO as Azure DevOps / GitHub
     participant LLM as Azure OpenAI
 
-    Dev->>UI: "Explique le module sinistre et propose des tests"
+    rect rgba(224,242,254,0.45)
+    Note over Dev,API: Demande utilisateur
+    Dev->>UI: « Explique le module sinistre et propose des tests »
     UI->>API: Requête + identité Entra ID
-    API->>OR: Crée session / transmet contexte
-    OR->>AG: Route vers Agent Dev
-    AG->>RAG: Recherche code/docs pertinents
-    RAG-->>AG: Extraits + sources
-    AG->>ADO: Lit fichiers/tickets liés (si autorisé)
-    ADO-->>AG: Métadonnées/code
+    API->>OR: Créer session / transmettre contexte
+    end
+
+    rect rgba(237,233,254,0.45)
+    Note over OR,RAG: Routage et récupération de contexte
+    OR->>AG: Router vers Agent Dev
+    AG->>RAG: Recherche code / docs pertinents
+    RAG-->>AG: Extraits + sources autorisées
+    AG->>ADO: Lire fichiers / tickets liés (si autorisé)
+    ADO-->>AG: Code / métadonnées
+    end
+
+    rect rgba(220,252,231,0.45)
+    Note over AG,LLM: Génération de la réponse
     AG->>LLM: Prompt + contexte + instructions
     LLM-->>AG: Analyse + proposition de tests
     AG-->>OR: Réponse structurée + sources + actions possibles
     OR-->>API: Réponse validée par garde-fous
-    API-->>UI: Affiche réponse, sources, bouton "Créer brouillon PR"
-    Dev->>UI: Valide la création de brouillon
-    UI->>API: Action assistée
-    API->>ADO: Crée brouillon PR/ticket
+    API-->>UI: Afficher réponse, sources et action « Créer brouillon PR »
+    end
+
+    rect rgba(254,243,199,0.45)
+    Note over Dev,ADO: Action assistée (validation humaine)
+    Dev->>UI: Valider la création du brouillon
+    UI->>API: Demande d'action assistée
+    API->>ADO: Créer brouillon PR / ticket
     ADO-->>UI: Confirmation + lien
+    end
 ```
 
 ### 7.2 Flux BI — requête en langage naturel
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Segoe UI, Arial","primaryColor":"#ECFDF5","primaryTextColor":"#1F2937","primaryBorderColor":"#10B981","lineColor":"#64748B","secondaryColor":"#F8FAFC","tertiaryColor":"#FFFFFF"}}}%%
 sequenceDiagram
     autonumber
     actor Met as Utilisateur métier
-    participant UI as Teams/Portail
-    participant API as API Applicative
+    participant UI as Teams / Portail
+    participant API as API applicative
     participant OR as Orchestrateur
     participant AG as Agent BI
     participant CAT as Catalogue BI / Purview
-    participant DWH as Source BI (Fabric/SQL)
+    participant DWH as Source BI (Fabric / SQL)
     participant LLM as Azure OpenAI
 
-    Met->>UI: "Taux de sinistralité auto par région sur 12 mois"
+    rect rgba(224,242,254,0.45)
+    Note over Met,API: Demande en langage naturel
+    Met->>UI: « Taux de sinistralité auto par région sur 12 mois »
     UI->>API: Requête + identité
-    API->>OR: Contexte utilisateur/rôle
-    OR->>AG: Route vers Agent BI
-    AG->>CAT: Résout KPI/datasets autorisés
+    API->>OR: Contexte utilisateur / rôle
+    end
+
+    rect rgba(237,233,254,0.45)
+    Note over OR,CAT: Résolution sémantique & droits
+    OR->>AG: Router vers Agent BI
+    AG->>CAT: Résoudre KPI / datasets autorisés
     CAT-->>AG: Définitions, tables, règles d'accès
-    AG->>LLM: Génère requête (SQL/DAX) + plan
+    end
+
+    rect rgba(220,252,231,0.45)
+    Note over AG,DWH: Génération et exécution contrôlée
+    AG->>LLM: Générer requête (SQL / DAX) + plan
     LLM-->>AG: Requête proposée
-    AG->>DWH: Exécute requête en lecture (bornée)
+    AG->>DWH: Exécuter requête en lecture (bornée)
     DWH-->>AG: Résultats
+    end
+
+    rect rgba(254,243,199,0.45)
+    Note over AG,UI: Restitution explicable
     AG->>LLM: Synthèse métier + anomalies
     LLM-->>AG: Réponse explicative
     AG-->>UI: Résultat + définition KPI + sources + requête générée
+    end
 ```
 
 ## 8. Modèle de données applicatif (conceptuel)
