@@ -82,6 +82,7 @@ flowchart TB
     classDef api fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px;
     classDef core fill:#EDE9FE,stroke:#7C3AED,stroke-width:1.5px;
     classDef agent fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px;
+    classDef integ fill:#FEF3C7,stroke:#D97706,stroke-width:1.5px;
     classDef data fill:#FCE7F3,stroke:#DB2777,stroke-width:1.5px;
     classDef src fill:#F1F5F9,stroke:#475569,stroke-width:1.5px;
 
@@ -110,6 +111,13 @@ flowchart TB
         AKB["Agent Connaissance"]
     end
 
+    subgraph I["Couche d'intégration & connecteurs"]
+        CDEV["Connecteur SDLC<br/>Repos · PR · Tickets · Pipelines"]
+        CBI["Connecteur BI<br/>Datasets · Requêtes · KPI"]
+        CDOC["Connecteur Connaissance<br/>Indexation · Recherche"]
+        CRUN["Runner d'actions<br/>Jobs asynchrones / validations"]
+    end
+
     subgraph D["Données & connaissances"]
         RAG["Service RAG"]
         AIS["Azure AI Search"]
@@ -129,24 +137,38 @@ flowchart TB
     APIM --> AUTH --> API --> ORCH
     ORCH --> GUARD
     ORCH --> ADEV & AQA & AOPS & ABI & AKB
-    ADEV & AQA & AOPS & ABI & AKB --> RAG
+
+    ADEV --> CDEV
+    AQA --> CDEV
+    AOPS --> CDEV
+    ABI --> CBI
+    AKB --> CDOC
+
+    CDEV --> CRUN
+    CBI --> CRUN
+    CDEV --> RAG
+    CBI --> RAG
+    CDOC --> RAG
+
     RAG --> AIS
     API --> STORE
     ORCH -. audit .-> STORE
-    ADEV & AOPS --> ADO
-    AKB --> DOCS
-    ABI --> PBI
-    ORCH -. télémétrie .-> M365
+
+    CDEV --> ADO
+    CDOC --> DOCS
+    CBI --> PBI
+    CRUN -. notifications / télémétrie .-> M365
 
     class TW,TM,TI channel;
     class APIM,AUTH,API api;
     class ORCH,GUARD core;
     class ADEV,AQA,AOPS,ABI,AKB agent;
+    class CDEV,CBI,CDOC,CRUN integ;
     class RAG,AIS,STORE data;
     class ADO,DOCS,PBI,M365 src;
 ```
 
-**Lecture :** un point d’entrée unique (API Management) sécurise les accès ; l’orchestrateur route la demande vers l’agent adapté ; les réponses sont ancrées sur les sources internes via RAG.
+**Lecture :** un point d’entrée unique (API Management) sécurise les accès ; l’orchestrateur route la demande vers l’agent adapté ; la **couche d’intégration** expose des connecteurs normalisés vers les systèmes du client (SDLC, BI, documentation) et un runner d’actions contrôlées ; les réponses sont ancrées sur les sources internes via RAG.
 
 ---
 
@@ -158,6 +180,7 @@ flowchart TB
 | **Accès & API** | Sécurité, routage, exposition | Azure API Management, Entra ID, API/BFF |
 | **Orchestration IA** | Routage intention, contexte, contrôle | Orchestrateur, prompts/politiques, mémoire session, garde-fous |
 | **Agents** | Traitement spécialisé | Dev, QA/Test, DevOps/Support, BI, Connaissance |
+| **Intégration & connecteurs** | Accès normalisé aux systèmes client et exécution d'actions | Connecteurs SDLC/BI/Docs, API internes, runner d'actions asynchrones, webhooks |
 | **RAG & données** | Contexte fiable et traçable | Azure AI Search, stockage config, sessions/audit, cache |
 | **Sources** | Systèmes existants | Azure DevOps/GitHub, SharePoint/Wiki, Power BI/Fabric/SQL, M365 |
 | **Observabilité** | Pilotage et conformité | Azure Monitor, Application Insights, Log Analytics |
@@ -169,10 +192,10 @@ flowchart TB
 1. Le développeur pose une question depuis **VS Code / Teams / portail**.
 2. L’API authentifie l’utilisateur via **Entra ID** et applique le **RBAC**.
 3. L’orchestrateur sélectionne l’**Agent Dev**.
-4. L’agent récupère le contexte pertinent via **RAG** (code, docs, tickets) selon les droits.
-5. Le LLM génère une réponse **sourcée** (explication, plan de tests, proposition de correctif).
+4. L’agent passe par la **couche d’intégration** (connecteur SDLC) pour récupérer le contexte pertinent (code, docs, tickets) selon les droits.
+5. Le service RAG/LLM génère une réponse **sourcée** (explication, plan de tests, proposition de correctif).
 6. Les garde-fous valident la réponse ; l’audit est journalisé.
-7. Si une action est demandée (ex. brouillon PR), elle est **assistée** et soumise à validation humaine.
+7. Si une action est demandée (ex. brouillon PR), le **runner d’actions** l’exécute en mode **assisté** après validation humaine.
 
 **Bénéfice :** réponse utile, contextualisée, traçable, sans exposition non autorisée des données.
 

@@ -98,12 +98,12 @@ flowchart TB
         AKB["Agent Connaissance<br/>Recherche interne"]
     end
 
-    subgraph T["Outils & connecteurs"]
+    subgraph T["Couche intégration & connecteurs"]
         direction LR
-        TDEV["Outils SDLC<br/>Repos · PR · Tickets · Pipelines"]
-        TBI["Outils BI<br/>Requêtes · Métadonnées · Rapports"]
-        TDOC["Outils documentation<br/>Recherche · Indexation"]
-        TRUN["Runner d'actions<br/>Jobs asynchrones"]
+        TDEV["Connecteurs SDLC<br/>Repos · PR · Tickets · Pipelines"]
+        TBI["Connecteurs BI<br/>Requêtes · Métadonnées · Rapports"]
+        TDOC["Connecteurs documentation<br/>Recherche · Indexation"]
+        TRUN["Runner d'actions<br/>Jobs asynchrones / validations"]
     end
 
     subgraph D["Données applicatives"]
