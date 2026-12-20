@@ -1,0 +1,165 @@
+
+:root {
+  /* ========================================
+     BRAND COLORS
+  ======================================== */
+
+  --color-primary: #0073ea;
+  --color-primary-hover: #0060b9;
+  --color-primary-soft: #cce5ff;
+
+  --color-secondary: #a25ddc;
+  --color-secondary-soft: #f3e8ff;
+
+  /* ========================================
+     NAVIGATION
+  ======================================== */
+
+  --color-rail-bg: #292f4c;
+  --color-rail-hover: #384066;
+  --color-rail-active: #0073ea;
+
+  /* ========================================
+     BACKGROUNDS
+  ======================================== */
+
+  --color-background: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f9fafb;
+
+  /* ========================================
+     BORDERS
+  ======================================== */
+
+  --color-border: #d0d4e4;
+  --color-border-light: #e6e9ef;
+
+  /* ========================================
+     TEXT
+  ======================================== */
+
+  --color-text-primary: #323338;
+  --color-text-secondary: #676879;
+  --color-text-muted: #9699a6;
+  --color-text-inverse: #ffffff;
+
+  /* ========================================
+     STATUS COLORS
+  ======================================== */
+
+  --color-success: #00c875;
+  --color-success-soft: #d4f7e7;
+
+  --color-warning: #fdab3d;
+  --color-warning-soft: #fff2df;
+
+  --color-danger: #e2445c;
+  --color-danger-soft: #ffe5e9;
+
+  --color-info: #579bfc;
+  --color-info-soft: #e7f1ff;
+
+  --color-teal: #00d2d2;
+
+  /* ========================================
+     TYPOGRAPHY
+  ======================================== */
+
+  --font-family-sans:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  --font-family-mono:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.45;
+  --line-height-relaxed: 1.65;
+
+  /* ========================================
+     SPACING
+  ======================================== */
+
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+
+  /* ========================================
+     LAYOUT
+  ======================================== */
+
+  --rail-width: 64px;
+  --drawer-width: 248px;
+  --header-height: 64px;
+
+  /* ========================================
+     BORDER RADIUS
+  ======================================== */
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ========================================
+     SHADOWS
+  ======================================== */
+
+  --shadow-sm: 0 1px 3px rgba(41, 47, 76, 0.08);
+  --shadow-md: 0 6px 20px rgba(41, 47, 76, 0.12);
+  --shadow-lg: 0 14px 36px rgba(41, 47, 76, 0.18);
+
+  /* ========================================
+     TRANSITIONS
+  ======================================== */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 300ms ease;
+
+  /* ========================================
+     Z-INDEX
+  ======================================== */
+
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-navigation: 30;
+  --z-overlay: 100;
+  --z-modal: 110;
+  --z-toast: 120;
+}
+

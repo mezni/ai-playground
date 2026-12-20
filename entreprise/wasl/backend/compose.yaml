@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: wasl-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wasl
+      POSTGRES_USER: wasl
+      POSTGRES_PASSWORD: wasl_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - wasl_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wasl -d wasl"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  wasl_postgres_data:
