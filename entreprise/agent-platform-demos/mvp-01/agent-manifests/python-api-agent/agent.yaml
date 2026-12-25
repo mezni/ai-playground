@@ -1,0 +1,17 @@
+apiVersion: agents.company.io/v1
+kind: Agent
+metadata:
+  name: python-api-agent
+  version: 0.1.0
+  owner: backend
+spec:
+  runtime:
+    type: python-subprocess
+  capabilities:
+    - python-api-review
+  standards:
+    - PY-001
+  requestedPermissions:
+    - source.read
+  execution:
+    timeoutSeconds: 20

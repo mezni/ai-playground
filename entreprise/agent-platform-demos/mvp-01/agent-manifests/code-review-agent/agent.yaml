@@ -1,0 +1,17 @@
+apiVersion: agents.company.io/v1
+kind: Agent
+metadata:
+  name: code-review-agent
+  version: 0.1.0
+  owner: developer-productivity
+spec:
+  runtime:
+    type: python-subprocess
+  capabilities:
+    - code-review
+  standards:
+    - QUAL-001
+  requestedPermissions:
+    - source.read
+  execution:
+    timeoutSeconds: 20
